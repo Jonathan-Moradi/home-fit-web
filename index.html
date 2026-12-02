@@ -1,1 +1,61 @@
-<!doctype html><meta charset="utf-8"><title>Home Fit</title><p>Coming soon.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Fit</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home Fit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+  <script type="module" crossorigin src="./assets/index-DItpkHlH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BbkEeQEB.css">
+<link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+<body>
+<header>
+  <div><h1 id="title">Home Fit</h1><div class="sub" id="subtitle">Will it fit? Check before you buy.</div></div>
+  <div class="grow"></div>
+  <div class="meter" title="How much of the apartment is known"><span id="meterTxt">–</span><div class="bar" id="meterBar"></div></div>
+  <button class="chip" id="undoBtn" disabled>Undo</button>
+  <span class="chip" id="sync"><span class="dot"></span><span>Loading…</span></span>
+  <button class="chip" id="signOut" style="display:none">Sign out</button>
+</header>
+<main>
+  <section id="stage">
+    <div class="tools">
+      <div class="seg" role="group" aria-label="View"><button id="v2d" aria-pressed="true">2D plan</button><button id="v3d" aria-pressed="false">3D</button></div>
+      <button class="tbtn" id="tMissing" aria-pressed="true">Show missing</button>
+      <label class="tbtn hide-s" id="tPlanWrap"><input type="checkbox" id="tPlan"> Plan overlay <input type="range" id="tPlanOp" min="0.1" max="1" step="0.05" value="0.55" aria-label="Overlay opacity"></label>
+      <button class="tbtn" id="tLow" aria-pressed="true" style="display:none">Low walls</button>
+      <button class="tbtn" id="tFit">Fit view</button>
+      <button class="tbtn" id="tWalk">Walk through</button>
+    </div>
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="three"></div>
+    <div id="walkHud" class="walkhud"><div class="wtop"><span class="chip" id="walkRoom"></span><button class="tbtn" id="walkExit">Exit walk</button></div><div class="whint" id="walkHint"></div><div class="joy" id="joy" aria-label="Walk pad"><div class="knob" id="knob"></div></div></div>
+    <div class="legend" id="legend">
+      <span><i style="background:var(--plan)"></i>From plan</span><span><i style="background:var(--est)"></i>Estimated</span><span><i style="background:var(--meas)"></i>Measured</span><span><i style="background:var(--miss)"></i>Missing</span>
+    </div>
+    <div class="empty" id="empty" style="display:none"><div class="card">
+      <h2>No apartment yet</h2>
+      <p class="muted">Import your plan (image or PDF) and AI will draft the rooms, doors and windows from it. You then fix anything it got wrong and fill in what the plan doesn't say.</p>
+      <div class="row"><button class="btn" id="emptyImport">Import a plan</button><button class="btn ghost" id="emptyB1">Load apartment 40 (B1)</button></div>
+    </div></div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="fit" aria-selected="true">Fit check</button>
+      <button role="tab" data-tab="measure" aria-selected="false">Measure<b id="missCount">0</b></button>
+      <button role="tab" data-tab="sel" aria-selected="false">Selected</button>
+      <button role="tab" data-tab="plan" aria-selected="false">Plan</button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </aside>
+</main>
+<div class="dialog" id="dialog"><div class="card"><h2 id="dlgT"></h2><p class="muted" id="dlgB"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="dlgNo">Cancel</button><button class="btn" id="dlgYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+</body>
+</html>
